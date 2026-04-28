@@ -5,15 +5,97 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portal de Transparencia - Aires del Llano</title>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f4f7f6; }
-        header { background: #2c3e50; color: #fff; padding: 2rem; border-radius: 8px; text-align: center; margin-bottom: 20px; }
-        .card { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
-        .btn { display: inline-block; background: #3498db; color: #fff; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin: 5px 0; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.6; 
+            color: #333; 
+            max-width: 850px; 
+            margin: 0 auto; 
+            padding: 20px; 
+            background-color: #f4f7f6; 
+        }
+        header { 
+            background: #2c3e50; 
+            color: #fff; 
+            padding: 2rem; 
+            border-radius: 8px; 
+            text-align: center; 
+            margin-bottom: 25px; 
+            border-bottom: 5px solid #3498db;
+        }
+        .card { 
+            background: #fff; 
+            padding: 25px; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+            margin-bottom: 20px; 
+        }
+        h1 { margin: 0; font-size: 1.8rem; }
+        h2 { color: #2c3e50; border-left: 5px solid #3498db; padding-left: 15px; margin-top: 0; font-size: 1.4rem; }
+        
+        .btn { 
+            display: inline-block; 
+            background: #3498db; 
+            color: #fff; 
+            padding: 12px 25px; 
+            text-decoration: none; 
+            border-radius: 5px; 
+            font-weight: bold;
+            margin: 10px 5px 10px 0;
+            text-align: center;
+        }
         .btn-alt { background: #e67e22; }
-        h2 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 5px; }
-        .timeline { border-left: 3px solid #3498db; padding-left: 20px; margin-left: 10px; }
-        .milestone { margin-bottom: 15px; position: relative; }
-        .date { font-weight: bold; color: #3498db; }
+
+        /* Estilos para el Accordion / Details */
+        details {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            background: #f9f9f9;
+            margin-top: 10px;
+        }
+        summary {
+            font-weight: bold;
+            cursor: pointer;
+            color: #2c3e50;
+            font-size: 1.1rem;
+            outline: none;
+            display: list-item;
+        }
+        summary:hover {
+            color: #3498db;
+        }
+        .details-content {
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            margin-top: 15px;
+        }
+        
+        ul { padding-left: 20px; }
+        li { margin-bottom: 10px; }
+        
+        .badge {
+            background: #e74c3c;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            vertical-align: middle;
+            margin-left: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-top: 40px;
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .btn { width: 100%; box-sizing: border-box; }
+        }
     </style>
 </head>
 <body>
@@ -24,37 +106,53 @@
 </header>
 
 <section class="card">
-    <h2>Acciones Urgentes</h2>
-    <p>Tu participación es lo único que garantiza el cambio.</p>
-    <a href="AQUÍ_LINK_TU_ENCUESTA" class="btn">Mandar mi Opinión (Anónimo)</a>
-    <a href="#historia" class="btn btn-alt">Leer nuestra Historia</a>
+    <h2>Acciones Prioritarias</h2>
+    <p>Estamos construyendo una gestión basada en datos, no en supuestos. Tu participación valida este reclamo.</p>
+    <!-- Reemplazar el # con el link de tu Google Forms -->
+    <a href="TU_LINK_DE_GOOGLE_FORMS_AQUI" class="btn">Completar Encuesta Anónima</a>
+    <a href="#informes" class="btn btn-alt">Ver Últimos Informes</a>
 </section>
 
-<section class="card" id="boletines">
-    <h2>Boletines Informativos</h2>
-    <ul>
-        <li><strong>28/04/2026:</strong> <a href="#">Lanzamiento de Relevamiento de Sentimiento Vecinal.</a></li>
-        <li><strong>20/04/2026:</strong> <a href="#">Informe sobre la negativa de entrega del padrón.</a></li>
-    </ul>
-</section>
+<section class="card" id="informes">
+    <h2>Historial de Informes y Minutas</h2>
+    
+    <!-- Este es el bloque con el contenido expandible -->
+    <details open>
+        <summary>
+            Informe de Gestión: Definiciones de la Reunión de Vecinos (25/04) 
+            <span class="badge">NUEVO</span>
+        </summary>
+        <div class="details-content">
+            <p>El pasado sábado 25 de abril, el grupo de 12 vecinos autoconvocados se reunió para definir los ejes estratégicos que se presentarán ante la Comisión Directiva (CD) en el próximo encuentro formal.</p>
+            
+            <h3>📍 Ejes centrales a tratar:</h3>
+            <ul>
+                <li><strong>Voto Universal:</strong> Exigir el derecho a voto para todos los propietarios que estén al día, eliminando la barrera de 1 año de antigüedad que hoy limita la participación.</li>
+                <li><strong>Transparencia de Socios:</strong> Entrega inmediata del padrón de asociados vigente, indicando fecha de asociación y estado de deuda, para garantizar una asamblea legítima.</li>
+                <li><strong>Reforma del Estatuto:</strong> Inclusión formal en el Orden del Día de la próxima asamblea para tratar modificaciones críticas (especialmente el derecho a voto).</li>
+                <li><strong>Optimización Presupuestaria:</strong> Solicitar una revisión y baja del presupuesto actual para ajustarlo a las obras reales del barrio.</li>
+                <li><strong>Renovación de Control:</strong> Pedido de renuncia de al menos dos (2) revisores de cuentas para permitir una fiscalización independiente.</li>
+            </ul>
 
-<section class="card" id="historia">
-    <h2>Cronología del Reclamo</h2>
-    <div class="timeline">
-        <div class="milestone">
-            <span class="date">Abril 2026:</span> Se detectan desvíos de fondos y falta de obras. Nace el grupo de los 12.
+            <h3>🔍 Tareas en proceso (Pendientes):</h3>
+            <ul>
+                <li>Lectura técnica del estatuto para identificar cláusulas de mejora.</li>
+                <li>Armado de nota formal para comunicar estos avances a la totalidad de los propietarios.</li>
+            </ul>
         </div>
-        <div class="milestone">
-            <span class="date">Mediados Abril:</span> Pedido formal de Padrón y Auditoría. La CD se niega.
+    </details>
+    
+    <details>
+        <summary>Archivo: Comunicados y Gestiones Anteriores</summary>
+        <div class="details-content">
+            <p>En esta sección se irán cargando los documentos históricos del reclamo vecinal.</p>
         </div>
-        <div class="milestone">
-            <span class="date">Hoy:</span> Iniciamos el camino hacia el Voto Universal y la Administración Externa.
-        </div>
-    </div>
+    </details>
 </section>
 
 <footer>
-    <p style="text-align: center; font-size: 0.8rem;">Sitio mantenido por vecinos para vecinos. La información es poder.</p>
+    <p>Portal de Transparencia - Aires del Llano | 2026</p>
+    <p><em>"La información es de todos, el control es nuestro derecho."</em></p>
 </footer>
 
 </body>
